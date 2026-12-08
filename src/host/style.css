@@ -1,0 +1,417 @@
+/* Host window. Sized for a shared screen. */
+
+.host {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: calc(var(--step) * 3);
+}
+
+.panel { margin-bottom: calc(var(--step) * 3.5); }
+
+.milestone,
+.label {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.hint { color: var(--ink-soft); max-width: var(--measure); margin: 0 0 var(--step); }
+
+/* --- join ---------------------------------------------------------------- */
+
+.joinbar {
+  display: flex;
+  gap: calc(var(--step) * 4);
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin: 0.2em 0 calc(var(--step) * 1.5);
+}
+
+.join-url {
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+  line-height: 1.1;
+}
+
+.join-code {
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.join-actions {
+  display: flex;
+  gap: var(--step);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.people {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* --- phase --------------------------------------------------------------- */
+
+.phase {
+  display: flex;
+  gap: calc(var(--step) * 2);
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: calc(var(--step) * 2);
+  border-top: 1px solid var(--rule);
+}
+
+.phase-now { display: flex; gap: 0.6em; align-items: baseline; }
+.phase-now strong { font-size: 1.1rem; }
+
+.primary {
+  padding: 0.55em 1.4em;
+  font-weight: 700;
+  border-color: var(--ink);
+}
+
+.primary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.warn {
+  flex-basis: 100%;
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding-left: var(--step);
+  margin: 0;
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 0 0 0 0.6em;
+  color: var(--ink-faint);
+  text-decoration: underline;
+}
+
+/* --- columns ------------------------------------------------------------- */
+
+.columns {
+  list-style: none;
+  margin: 0 0 var(--step);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--step);
+}
+
+.column {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.35em 0.4em 0.35em 0.8em;
+  background: var(--raised);
+}
+
+.column-title {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.column-actions { display: flex; gap: 0.15em; }
+
+.column-actions button {
+  border: 0;
+  background: none;
+  padding: 0.15em 0.4em;
+  color: var(--ink-faint);
+  line-height: 1;
+}
+
+.column-actions button:hover:not(:disabled) { color: var(--ink); }
+
+.rename { display: flex; gap: 0.4em; }
+.rename input { width: 12rem; }
+
+.add-column { display: flex; gap: var(--step); }
+.add-column input { width: 14rem; }
+
+/* --- settings ------------------------------------------------------------ */
+
+.settings {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--step);
+}
+
+.settings summary {
+  cursor: pointer;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.settings-body {
+  display: flex;
+  gap: calc(var(--step) * 2);
+  align-items: flex-end;
+  flex-wrap: wrap;
+  padding-top: var(--step);
+}
+
+.field { display: flex; flex-direction: column; }
+.field input { width: 7rem; }
+.field select { max-width: 22rem; }
+
+/* --- status -------------------------------------------------------------- */
+
+.status { display: flex; align-items: baseline; gap: 0.6em; }
+
+.dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  flex: none;
+}
+
+.dot.running { background: var(--accent); }
+.dot.failed { background: var(--warn); }
+
+.error {
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding-left: var(--step);
+  max-width: var(--measure);
+}
+
+/* --- collect (host) ------------------------------------------------------ */
+
+.tally {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-bottom: calc(var(--step) * 2);
+}
+
+.tally-number {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tally-label { color: var(--ink-soft); }
+
+.collect-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--step);
+  margin-bottom: calc(var(--step) * 1.5);
+}
+
+.collect-column {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.collect-column .column-name { font-weight: 700; }
+
+.collect-column .column-count {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.2rem;
+}
+
+/* --- card sharing toggle ------------------------------------------------- */
+
+.toggle {
+  display: flex;
+  gap: 0.6em;
+  align-items: flex-start;
+  padding: var(--step) 0;
+  border-top: 1px solid var(--rule);
+  margin-bottom: var(--step);
+}
+
+.toggle input { margin-top: 0.35em; flex: none; }
+.toggle label { display: flex; flex-direction: column; cursor: pointer; }
+.toggle-hint { color: var(--ink-soft); font-size: 0.9rem; }
+
+/* --- shared card wall ---------------------------------------------------- */
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: calc(var(--step) * 2);
+  align-items: start;
+}
+
+.wall-column h3 { margin-bottom: 0.6em; }
+
+.wall-cards { list-style: none; margin: 0; padding: 0; }
+
+.wall-card {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--raised);
+  padding: 0.5em 0.7em;
+  margin-bottom: 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+/* --- discuss (host) ------------------------------------------------------ */
+
+.discuss-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step);
+  margin-bottom: calc(var(--step) * 1.5);
+}
+
+.discuss-nav { display: flex; gap: 0.5em; }
+
+/* The card being talked about, sized to be read from the back of a room. */
+.current-card {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--step);
+  margin-bottom: calc(var(--step) * 2.5);
+}
+
+.current-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--step);
+  margin-bottom: 0.3em;
+}
+
+.current-column {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.current-score {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.current-text {
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.4em;
+  overflow-wrap: anywhere;
+}
+.upcoming { margin: 0 0 var(--step); }
+
+.upcoming-column {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin: calc(var(--step) * 1.5) 0 0.3em;
+}
+
+.upcoming-column:first-child { margin-top: 0; }
+
+.upcoming-card {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  padding: 0.4em 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-faint);
+}
+
+.upcoming-card.current { color: var(--ink); font-weight: 700; }
+
+.upcoming .rank {
+  width: 1.8em;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.upcoming-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-score {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- session controls ---------------------------------------------------- */
+
+.controls {
+  border-top: 1px solid var(--rule);
+  padding-top: calc(var(--step) * 1.5);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: var(--step);
+  flex-wrap: wrap;
+  margin-bottom: var(--step);
+}
+
+.timer-choices { display: flex; gap: 0.4em; }
+
+.countdown-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  min-width: 3.4em;
+}
+
+.countdown-value.expired { color: var(--warn); }
+
+.control-row { display: flex; gap: var(--step); flex-wrap: wrap; }
+
+.danger { color: var(--warn); border-color: var(--rule); }
+.danger:hover:not(:disabled) { border-color: var(--warn); }
+
+/* --- notes on the card being discussed ----------------------------------- */
+
+.notes { margin-bottom: calc(var(--step) * 2); }
+
+.note-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 4.5em;
+  line-height: 1.55;
+}
+
+.notes .hint { margin: 0.4em 0 0; font-size: 0.85rem; }
+
+/* A dot beside a card in the overview means it has already been written up. */
+.upcoming-noted {
+  flex: none;
+  width: 1em;
+  color: var(--accent);
+  font-size: 0.6em;
+}

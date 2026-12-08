@@ -1,0 +1,359 @@
+/* Participant client. Laptop first, but never broken on a phone. */
+
+body { min-height: 100vh; }
+
+.screen {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: calc(var(--step) * 7) calc(var(--step) * 2) calc(var(--step) * 10);
+}
+
+h1 { font-size: 1.6rem; margin-bottom: calc(var(--step) * 1.5); }
+
+h2.splash-heading {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: calc(var(--step) * 3) 0 calc(var(--step) * 0.75);
+}
+
+.lede {
+  color: var(--ink-soft);
+  max-width: var(--measure);
+  margin: 0 0 calc(var(--step) * 3);
+}
+
+p { margin: 0 0 var(--step); }
+
+.footnote {
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  margin-top: calc(var(--step) * 3);
+}
+
+/* --- join ---------------------------------------------------------------- */
+
+.code {
+  display: flex;
+  gap: var(--step);
+  margin-bottom: calc(var(--step) * 2);
+}
+
+.digit {
+  width: 3.4rem;
+  height: 4.2rem;
+  padding: 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.digit:focus-visible { border-color: var(--accent); }
+
+.rejection {
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding-left: var(--step);
+}
+
+/* --- splash -------------------------------------------------------------- */
+
+.steps {
+  list-style: none;
+  margin: 0 0 calc(var(--step) * 2);
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  gap: var(--step);
+  align-items: baseline;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.step-name {
+  flex: none;
+  width: 6rem;
+  font-weight: 700;
+}
+
+.step-text { color: var(--ink-soft); }
+
+.primary {
+  margin-top: calc(var(--step) * 3);
+  padding: 0.65em 1.8em;
+  font-weight: 700;
+  border-color: var(--ink);
+}
+
+.primary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* --- waiting ------------------------------------------------------------- */
+
+.count {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- connection status --------------------------------------------------- */
+
+.status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5em calc(var(--step) * 2);
+  background: var(--raised);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+  .screen { padding-top: calc(var(--step) * 4); }
+  .digit { width: 100%; height: 3.6rem; font-size: 1.6rem; }
+  .code { gap: calc(var(--step) * 0.75); }
+  .step { flex-direction: column; gap: 0.15em; }
+  .step-name { width: auto; }
+}
+
+/* --- collect board ------------------------------------------------------- */
+
+.board-screen {
+  max-width: 74rem;
+  padding-left: calc(var(--step) * 2);
+  padding-right: calc(var(--step) * 2);
+}
+
+.board-head { margin-bottom: calc(var(--step) * 3); }
+
+.board-error {
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding-left: var(--step);
+  margin-bottom: calc(var(--step) * 2);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: calc(var(--step) * 2.5);
+  align-items: start;
+}
+
+.column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--step);
+}
+
+.column-count {
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cards { list-style: none; margin: 0; padding: 0; }
+
+.card {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--raised);
+  margin-bottom: 0.55rem;
+  padding: 0.75em 0.85em 0.55em;
+}
+
+.card-text {
+  margin: 0 0 0.4em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.card-actions { display: flex; gap: 0.2em; }
+
+.card-action {
+  border: 0;
+  background: none;
+  padding: 0.1em 0.45em 0.1em 0;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.card-action:hover { color: var(--ink); text-decoration: underline; }
+
+
+.card-edit,
+.composer-input {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.5em 0.6em;
+}
+
+.card-edit { margin-bottom: 0.4em; }
+
+.composer { margin-bottom: calc(var(--step) * 1.5); }
+
+.composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--step);
+  margin-top: 0.4em;
+}
+
+.counter {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter.over { color: var(--warn); }
+
+.composer-add { padding: 0.3em 1em; }
+
+@media (max-width: 680px) {
+  .board { grid-template-columns: 1fr; gap: calc(var(--step) * 2); }
+}
+
+/* --- voting -------------------------------------------------------------- */
+
+.budget {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  margin-top: 0.4em;
+}
+
+.budget.spent { color: var(--warn); }
+
+.vote {
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
+.vote:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-faint); }
+
+/* A cast vote is the one place a little weight is worth spending. */
+.vote.cast {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.card-actions { align-items: center; gap: 0.35em; }
+
+/* --- discuss ------------------------------------------------------------- */
+
+.discuss-screen { max-width: 46rem; }
+
+.position { color: var(--ink-faint); font-variant-numeric: tabular-nums; margin-top: 0.4em; }
+
+.set-aside { color: var(--ink-faint); font-size: 0.85rem; margin-top: 0.3em; }
+
+.ranked { margin: 0; padding: 0; }
+
+.ranked-column {
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-weight: 400;
+  margin: calc(var(--step) * 2.5) 0 0.2em;
+}
+
+.ranked-column:first-of-type { margin-top: 0; }
+
+/* One line per card: its position, what it says, what it scored. */
+.ranked-card {
+  display: flex;
+  gap: var(--step);
+  align-items: baseline;
+  padding: 0.8em 0.8em 0.8em 0.6em;
+  border-bottom: 1px solid var(--rule);
+  border-left: 2px solid transparent;
+  transition: border-color 120ms linear, background-color 120ms linear;
+}
+
+/* The card under discussion. One quiet accent, no shouting. */
+.ranked-card.current {
+  border-left-color: var(--accent);
+  background: var(--raised);
+}
+
+.ranked .rank {
+  flex: none;
+  width: 1.8em;
+  text-align: right;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.ranked-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.ranked-score {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+}
+
+.ranked-card.current .rank,
+.ranked-card.current .ranked-score { color: var(--accent); font-weight: 700; }
+
+.ranked-card.current .ranked-text { font-weight: 700; }
+
+/* --- countdown ----------------------------------------------------------- */
+
+.timer-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin-top: 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-value { font-size: 1.4rem; font-weight: 700; }
+.timer-line.expired { color: var(--warn); }
+.timer-label { color: var(--ink-faint); font-size: 0.85rem; }
+
+/* --- the host's notes, shown to the room --------------------------------- */
+
+.ranked-body { flex: 1; min-width: 0; }
+
+.ranked-note {
+  margin: 0.45em 0 0;
+  padding-left: 0.8em;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ranked-card.current .ranked-note { border-left-color: var(--accent); }

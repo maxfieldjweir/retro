@@ -1,0 +1,30 @@
+.join {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: calc(var(--step) * 5) calc(var(--step) * 2);
+}
+
+h1 { font-size: 1.4rem; margin-bottom: calc(var(--step) * 3); }
+
+.checks { margin: 0 0 calc(var(--step) * 3); padding: 0; list-style: none; }
+
+.check {
+  display: flex;
+  gap: 0.8em;
+  align-items: baseline;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.check-mark { flex: none; width: 1.2em; color: var(--ink-faint); }
+.check.ok   .check-mark { color: var(--accent); }
+.check.bad  .check-mark { color: var(--warn); }
+
+.check-name { flex: 1; }
+.check-detail { color: var(--ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35em 1.2em; margin: 0; }
+dt { color: var(--ink-faint); }
+dd { margin: 0; word-break: break-all; font-variant-numeric: tabular-nums; }
+
+.note { color: var(--ink-soft); margin-top: calc(var(--step) * 3); }

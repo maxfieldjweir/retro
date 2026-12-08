@@ -1,0 +1,149 @@
+/* Design tokens and the typeface, loaded by both the host window
+   (app://retro/shared/theme.css) and the participant client
+   (/shared/theme.css) — one file, one source of truth.
+
+   The font URLs are relative, which is what lets one stylesheet serve both:
+   they resolve against this file, so app:// and http:// each find their own
+   copy of the same files on disk. */
+
+/* iA Writer Quattro S — SIL Open Font License 1.1.
+   Vendored rather than fetched from a CDN: participants join over a LAN that
+   may have no route to the internet, and a silently substituted fallback font
+   would undo the whole design. Licence in fonts/OFL.txt. */
+
+@font-face {
+  font-family: 'iA Writer Quattro';
+  src: url('fonts/iAWriterQuattroS-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'iA Writer Quattro';
+  src: url('fonts/iAWriterQuattroS-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'iA Writer Quattro';
+  src: url('fonts/iAWriterQuattroS-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-body: 'iA Writer Quattro', ui-monospace, 'Cascadia Mono',
+               'Segoe UI Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Near-monochrome, warmed very slightly off pure black and white so long
+     stretches of text do not glare. One accent, used only where something is
+     live: the card under discussion, a vote you have cast, the timer. */
+  --ink:        #1a1a18;
+  --ink-soft:   #5c5c58;
+  --ink-faint:  #8e8e88;
+  --paper:      #fbfbf9;
+  --raised:     #ffffff;
+  --rule:       #e6e4df;
+  --accent:     #2f6b8f;
+  --warn:       #9a4b2f;
+
+  --step: 0.75rem;
+  --measure: 34rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink:        #e9e8e4;
+    --ink-soft:   #a2a09a;
+    --ink-faint:  #73716c;
+    --paper:      #16161a;
+    --raised:     #1d1d21;
+    --rule:       #2e2e33;
+    --accent:     #7fb0cf;
+    --warn:       #d2886a;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Any `display` rule beats the browser's default for [hidden], so a flex or
+   grid element with the attribute set stays on screen. Both clients hide
+   things by setting `.hidden = true`, so this has to win. */
+[hidden] { display: none !important; }
+
+html { color-scheme: light dark; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  /* Quattro is a duospace face: its proportional letters need normal kerning
+     and ligatures, unlike a true monospace. */
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  margin: 0;
+  line-height: 1.25;
+}
+
+a { color: var(--accent); }
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.4em 0.9em;
+  cursor: pointer;
+  /* No shadows anywhere: a border that darkens is enough of a signal. */
+  transition: border-color 120ms linear, color 120ms linear;
+}
+
+button:hover:not(:disabled) { border-color: var(--ink-faint); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+input, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.4em 0.6em;
+}
+
+input:focus, select:focus, textarea:focus { border-color: var(--ink-faint); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Anything numeric that changes in place — counts, scores, countdowns —
+   should not make the line around it twitch. */
+.tabular { font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--ink-soft); }
+.faint { color: var(--ink-faint); }
+
+/* The one small-caps label style, used for every field and section heading
+   in both clients. */
+.label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.4em;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
