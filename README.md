@@ -77,7 +77,7 @@ A standalone network diagnostic lives at `/test` on the same address — it chec
 page load, an HTTP probe and a WebSocket, which is useful when a device cannot
 connect and you want to know how far it gets.
 
-Architecture and conventions are in [CLAUDE.md](CLAUDE.md).
+Architecture and conventions are in [DESIGN.md](DESIGN.md).
 
 ## Credits
 
