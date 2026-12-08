@@ -1,86 +1,117 @@
 # Retrospective
 
-Anonymous team retrospectives, hosted from your desktop. You run the app; everyone
-else joins from a browser on the same network. Nothing to install for them, no
-accounts, no names, and nothing written to disk.
+A desktop app for running anonymous team retrospectives.
 
-## Running it
+The host runs the app and shares their screen. Participants join from a browser
+on the same network or VPN by typing a short address and a four-digit code.
+They don't need to install anything or create an account. The retro is kept in
+memory and is never saved to disk.
 
-```
+## Features
+
+- Cards are anonymous. The app doesn't record who wrote a card in any form the
+  host or participants can see, and cards are shuffled when revealed so their
+  order gives nothing away.
+- A retro runs in three phases: Collect, Vote and Discuss. The host decides when
+  to move on.
+- During Collect, each person sees only their own cards. The host can switch on
+  "Show everyone's cards" to share them live.
+- Each person gets five votes and can give a card at most one. Votes can be
+  taken back. Totals stay hidden until voting closes.
+- In Discuss, the host steps through every card, column by column, starting
+  with the most-voted card in each. The current card is highlighted on every
+  screen.
+- The host can type notes under each card, and participants see them as they
+  are typed.
+- Collect and Vote can have a countdown. It is corrected for each device's clock
+  and never ends the phase by itself.
+- Cards, votes and notes can be exported to CSV.
+- The host window is safe to screen-share: it only shows what participants can
+  already see.
+- Fonts and other assets are bundled, so the app works on networks without
+  internet access.
+- The light or dark theme follows your system setting.
+
+## How a retro runs
+
+1. Start the app and set up the columns. The defaults are "What went well",
+   "What didn't go well", "Areas to improve" and "What to watch out for". You
+   can have up to 8.
+2. Participants open the address shown in the app and enter the code. Up to 50
+   people can join.
+3. Everyone writes cards (up to 280 characters each).
+4. Open voting. All cards are revealed in a shuffled order and each person
+   places their votes. People can still add cards, and a late card goes in at a
+   random position so it doesn't stand out.
+5. Close voting to start the discussion. Use Previous and Next, or the arrow
+   keys, to move through the cards and add notes as you go.
+6. Export to CSV, then end the session. Ending it deletes everything.
+
+## Download
+
+Windows builds are on the [Releases](../../releases) page. They are unsigned,
+so Windows SmartScreen shows a warning the first time you run one. Click
+**More info**, then **Run anyway**.
+
+## Development
+
+You need [Node.js](https://nodejs.org/) 22 or newer.
+
+```powershell
 npm install
 npm start
 ```
 
-If Electron reports a missing binary, its postinstall step was skipped — run
-`node node_modules/electron/install.js` once.
+If Electron reports a missing binary, its install step was skipped. Run this
+once:
 
+```powershell
+node node_modules/electron/install.js
 ```
+
+Run the tests:
+
+```powershell
 npm test
 ```
 
-## Building for Windows
+### Building for Windows
 
-```
+```powershell
 npm run dist
 ```
 
-Produces an installer and a zip in `dist/`. Both are **unsigned**, so Windows
-shows a SmartScreen warning the first time someone runs them — *More info*, then
-*Run anyway*. Signing is out of scope.
+This creates an NSIS installer and a zip in `dist/`. `npm run dist:dir` makes an
+unpacked build without the installer. The app icon comes from `npm run icon`;
+run it again if you change the mark.
 
-The app icon is generated from the same mark as the in-app one; run `npm run
-icon` if you change it.
+### Project layout
 
-## Current state: milestone (f), a whole retro
+```
+src/core/     Session logic, with no I/O
+src/server/   HTTP and WebSocket server that participants connect to
+src/main/     Electron main process: window, IPC, settings
+src/host/     Host interface (not reachable over the network)
+src/public/   Participant web client
+src/shared/   Code and assets used by both clients
+test/         node:test suites
+tools/        Build helpers
+```
 
-All three phases run. The host sets up columns, starts collecting, opens voting
-and then closes it to discuss.
+Architecture and conventions are described in [DESIGN.md](DESIGN.md).
 
-During Collect everyone sees only their own cards by default — the column counts
-show that others are writing without showing what. The host can flip **Show
-everyone's cards** to share them live with the whole room, which also reveals
-them on the host window; nobody is ever told who wrote what.
+## Troubleshooting
 
-Opening voting reveals every card, shuffled, and gives each person five votes.
-Votes are support only — there is no way to vote something down — and one per
-card, so nobody can pile them all onto a favourite. Taking a vote back returns
-it. Counts stay hidden until the host closes voting. Writing stays open
-throughout, and a card added during voting is slipped in at a random position so
-it does not stand out as late.
+If a device can't connect, check that it is on the same network or VPN and that
+Windows Firewall allows the app. To see how far a device gets, open `/test` at
+the same address. That page checks whether pages load and whether HTTP and
+WebSocket connections get through.
 
-Closing voting produces the walkthrough: column by column in the order you
-arranged them, the best supported card first within each. Every card is
-discussed — votes decide the order, not whether a card makes the cut. The host
-steps through with Previous and Next or the arrow keys, and the card under
-discussion is highlighted on everyone's screen at once.
-
-Under each card the host has a note box for writing down what the room decided.
-Those notes appear on everyone's screen as they are typed, and go out with the
-CSV export.
-
-The host can put an optional countdown on Collect or Vote, visible to everyone
-and corrected for each device's clock; when it runs out the host is told and the
-taskbar flashes, but the retro does not move on by itself. From Vote onwards the
-cards and scores can be exported to CSV. Ending the session deletes everything,
-so the warning offers the export first, and closing the app mid-retro asks before
-it takes the cards with it. The machine is kept awake while a retro is running.
-
-The interface is deliberately plain: one typeface, a near-monochrome palette and
-a single accent used only for whatever is live at that moment. It follows your
-system light or dark setting. The typeface — iA Writer Quattro, SIL Open Font
-License — is bundled rather than loaded from the internet, because participants
-may be on a network with no route out.
-
-Every milestone is done.
-
-A standalone network diagnostic lives at `/test` on the same address — it checks
-page load, an HTTP probe and a WebSocket, which is useful when a device cannot
-connect and you want to know how far it gets.
-
-Architecture and conventions are in [DESIGN.md](DESIGN.md).
+If the port is already in use, choose a different one on the host screen. The
+default is 4000.
 
 ## Credits
 
-The interface is set in **iA Writer Quattro S** by Information Architects, used
-under the SIL Open Font License 1.1. The font files and the licence are in
+The interface uses iA Writer Quattro S by Information Architects, under the SIL
+Open Font License 1.1. The font files and the licence are in
 `src/shared/fonts/`.
